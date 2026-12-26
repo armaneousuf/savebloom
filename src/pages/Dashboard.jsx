@@ -8,9 +8,11 @@ export default function Dashboard() {
   const handleDays = (day) => {
     setSaveDays((prevDays) => [...prevDays, day]);
   };
+
+  const totalTK = saveDays.reduce((acc, curr) => acc + curr, 0);
   return (
     <div>
-      <SavingOverview />
+      <SavingOverview totalTK={totalTK} />
       <DayGrid handleDays={handleDays} saveDays={saveDays} />
     </div>
   );

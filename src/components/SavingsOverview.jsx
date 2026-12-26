@@ -19,7 +19,8 @@ const stats = [
     note: "Across completed days",
   },
 ];
-export default function SavingOverview() {
+export default function SavingOverview({totalTK}) {
+  console.log(totalTK)
   return (
     <>
       <div className="flex justify-between items-center">
@@ -37,7 +38,7 @@ export default function SavingOverview() {
       <div className="mt-5 flex flex-col gap-6 rounded-2xl bg-primary p-6 text-white sm:flex-row sm:items-center">
         <div className="flex-1">
           <p className="text-xs font-bold uppercase">Total saved so far</p>
-          <p className="mt-3 text-4xl font-bold">৳ 78</p>
+          <p className="mt-3 text-4xl font-bold">৳ {totalTK}</p>
           <p className="mt-3 text-xs">You've completed 12 out of 365 days</p>
 
           <div className="mt-4 flex items-center gap-3">
