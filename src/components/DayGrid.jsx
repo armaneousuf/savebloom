@@ -1,4 +1,4 @@
-export default function DayGrid() {
+export default function DayGrid({ handleDays, saveDays }) {
   const boxes = Array.from({ length: 365 }, (_, i) => i + 1);
   return (
     <div className="mt-5">
@@ -25,10 +25,25 @@ export default function DayGrid() {
           </div>
         </div>
       </div>
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(2.5rem,1fr))] gap-2 mt-5">
-        {boxes.map((box) => (
-          <button key={box} className="cursor-pointer">{box}</button>
-        ))}
+      <div className="rounded-2xl bg-white p-3">
+        <div className="border-b-2 border-black/10 pb-2">
+          <p className="uppercase font-bold text-[12px] text-black/40">
+            your 365 days
+          </p>
+          <p className="font-bold text-sm">Select any day — save that amount</p>
+        </div>
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(2.5rem,1fr))]  gap-2 mt-5">
+          {boxes.map((box) => (
+            <button
+              disabled={saveDays.includes(box)}
+              onClick={() => handleDays(box)}
+              key={box}
+              className="cursor-pointer bg-primary/20 rounded p-2 disabled:bg-primary disabled:text-white disabled:cursor-not-allowed"
+            >
+              {box}
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   );
