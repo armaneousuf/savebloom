@@ -9,3 +9,10 @@
   --color-surface: #F6F9F5;
   --color-error: #BA1A1A;
 }
+
+@utility circle {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
