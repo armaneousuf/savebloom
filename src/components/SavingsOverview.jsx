@@ -1,4 +1,24 @@
-import { Target } from "lucide-react";
+import { Target, Check, TrendingUp } from "lucide-react";
+const stats = [
+  {
+    Icon: Target,
+    title: "Challenge target",
+    value: "৳ 66,795",
+    note: "Total possible savings",
+  },
+  {
+    Icon: Check,
+    title: "Days completed",
+    value: "12 / 365",
+    note: "353 days to go",
+  },
+  {
+    Icon: TrendingUp,
+    title: "Average per day",
+    value: "৳ 6.50",
+    note: "Across completed days",
+  },
+];
 export default function SavingOverview() {
   return (
     <>
@@ -14,60 +34,47 @@ export default function SavingOverview() {
           One day at a time. Every taka brings you closer.
         </p>
       </div>
-      <div className="flex justify-between items-center mt-5 border p-5 rounded-2xl bg-primary">
-        <div className="text-white">
-          <p className="uppercase text-xs font-bold">total saved so far</p>
-          <p className="text-4xl font-bold p-3">
-            ৳ <span>78</span>
-          </p>
-          <p className="text-xs p-2">You've completed 12 out of 365 days</p>
-          <div>
-            <div>
-              progress bar will be added later <span>3.3%</span>
+      <div className="mt-5 flex flex-col gap-6 rounded-2xl bg-primary p-6 text-white sm:flex-row sm:items-center">
+        <div className="flex-1">
+          <p className="text-xs font-bold uppercase">Total saved so far</p>
+          <p className="mt-3 text-4xl font-bold">৳ 78</p>
+          <p className="mt-3 text-xs">You've completed 12 out of 365 days</p>
+
+          <div className="mt-4 flex items-center gap-3">
+            <div className="h-1.5 flex-1 rounded-full bg-white/20">
+              <div
+                className="h-full rounded-full bg-primary-light"
+                style={{ width: "3.3%" }}
+              />
             </div>
+            <span className="text-xs">3.3%</span>
           </div>
         </div>
-        <div className="text-white">
-          <span className="circle size-32 bg-hero-badge/85 text-3xl ">
-            12 days
-          </span>
-          <p className="text-xs mt-2">Keep your streak growing</p>
+
+        <div className="flex flex-col items-center">
+          <div className="circle size-28 bg-hero-badge/85">
+            <div className="text-center">
+              <p className="text-2xl font-bold">12</p>
+              <p className="text-xs font-bold uppercase">Days</p>
+            </div>
+          </div>
+          <p className="mt-2 text-xs">Keep your streak growing</p>
         </div>
       </div>
 
-      <div className="flex gap-5">
-        <div className="mt-8 bg-white p-5 rounded-2xl shadow-2xl flex-1">
-          <div className="flex items-center gap-5">
-            <Target className="size-10 text-primary bg-primary/20 circle p-2" />
-            <p className="uppercase text-black/85">challenge target</p>
+      <div className="grid gap-5 lg:grid-cols-3 mt-5">
+        {stats.map(({ Icon, title, value, note }) => (
+          <div key={title} className="rounded-2xl bg-white p-5 shadow-sm">
+            <div className="flex items-center gap-3">
+              <Icon className="size-10 shrink-0 rounded-full bg-primary/20 p-2 text-primary" />
+              <p className="text-sm font-semibold uppercase text-black/70">
+                {title}
+              </p>
+            </div>
+            <p className="mt-3 text-2xl font-bold">{value}</p>
+            <p className="mt-1 text-xs text-black/60">{note}</p>
           </div>
-          <div>
-            <p className="font-bold text-3xl p-2">৳ 66,795</p>
-            <p className="text-xs p-1">Total possible savings</p>
-          </div>
-        </div>
-
-        <div className="mt-8 bg-white p-5 rounded-2xl shadow-2xl flex-1">
-          <div className="flex items-center gap-5">
-            <Target className="size-10 text-primary bg-primary/20 circle p-2" />
-            <p className="uppercase text-black/85">challenge target</p>
-          </div>
-          <div>
-            <p className="font-bold text-3xl p-2">৳ 66,795</p>
-            <p className="text-xs p-1">Total possible savings</p>
-          </div>
-        </div>
-
-        <div className="mt-8 bg-white p-5 rounded-2xl shadow-2xl flex-1">
-          <div className="flex items-center gap-5">
-            <Target className="size-10 text-primary bg-primary/20 circle p-2" />
-            <p className="uppercase text-black/85">challenge target</p>
-          </div>
-          <div>
-            <p className="font-bold text-3xl p-2">৳ 66,795</p>
-            <p className="text-xs p-1">Total possible savings</p>
-          </div>
-        </div>
+        ))}
       </div>
     </>
   );
