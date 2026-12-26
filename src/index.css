@@ -1,14 +1,19 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
 @import "tailwindcss";
 
+::selection {
+  background-color: var(--color-secondary);
+  color: var(--color-surface);
+}
+
 @theme {
   --font-sans: "Inter", sans-serif;
-  --color-primary: #1A4F33;
-  --color-secondary: #29734A;
+  --color-primary: #1a4f33;
+  --color-secondary: #29734a;
   --color-hero-badge: #266342;
-  --color-surface: #F6F9F5;
-  --color-error: #BA1A1A;
-  --color-today: #FAE0A3;
+  --color-surface: #f6f9f5;
+  --color-error: #ba1a1a;
+  --color-today: #fae0a3;
 }
 
 @utility circle {

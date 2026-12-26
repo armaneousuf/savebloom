@@ -1,4 +1,13 @@
 import { Target, Check, TrendingUp } from "lucide-react";
+
+function getGreetings() {
+  const hour = new Date().getHours();
+
+  if (hour >= 5 && hour < 12) return "Good morning";
+  if (hour >= 12 && hour < 17) return "Good evening";
+  if (hour >= 17 && hour < 24) return "Good night";
+  return "Good night";
+}
 export default function SavingOverview({ totalTK, saveDays, avgTK }) {
   const progressBar = (saveDays.length / 365) * 100;
   const stats = [
@@ -24,7 +33,7 @@ export default function SavingOverview({ totalTK, saveDays, avgTK }) {
   return (
     <>
       <div className="flex justify-between items-center">
-        <span className="text-sm text-black/85">Good evening</span>
+        <span className="text-sm text-black/85">{getGreetings()}</span>
         <p className="circle size-10 bg-hero-badge/30 font-semibold text-primary">
           Y
         </p>
