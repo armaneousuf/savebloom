@@ -1,11 +1,14 @@
-import { LayoutGrid, RotateCcwClock, RefreshCwOff } from "lucide-react";
+import { LayoutGrid, RotateCcwClock, RefreshCwOff, HandCoins } from "lucide-react";
 
 export default function Sidebar({ tab, setTab }) {
   return (
     <aside className="p-4 shadow-2xl">
-      <div className="mb-6">
-        <h1 className="text-xl font-bold uppercase">Savebloom</h1>
-        <p className="text-xs font-medium uppercase">365 day challenge</p>
+      <div className="flex items-center gap-2 mb-6">
+        <HandCoins />
+        <div>
+          <h1 className="text-xl font-bold uppercase">Savebloom</h1>
+          <p className="text-xs font-medium uppercase">365 day challenge</p>
+        </div>
       </div>
 
       <p className="mb-2 text-xs font-semibold uppercase">Workspace</p>
