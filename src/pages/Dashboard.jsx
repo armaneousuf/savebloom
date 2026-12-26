@@ -1,6 +1,6 @@
 import SavingOverview from "../components/SavingsOverview";
 import DayGrid from "../components/DayGrid";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function Dashboard() {
   const [saveDays, setSaveDays] = useState([]);
@@ -12,6 +12,16 @@ export default function Dashboard() {
   const undo = () => {
     setSaveDays((prev) => prev.slice(0, -1));
   };
+
+  const resetDays = () => {
+    setSaveDays([]);
+  };
+
+  useEffect(() => {
+    const handleReset = () => resetDays();
+    window.addEventListener("trigger-reset", handleReset);
+    return () => window.removeEventListener("trigger-reset", handleReset);
+  }, []);
 
   const totalTK = saveDays.reduce((acc, curr) => acc + curr, 0);
   const avgTK = saveDays.length ? totalTK / saveDays.length : 0;
