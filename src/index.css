@@ -3,4 +3,9 @@
 
 @theme {
   --font-sans: "Inter", sans-serif;
+  --color-primary: #1A4F33;
+  --color-secondary: #29734A;
+  --color-hero-badge: #266342;
+  --color-surface: #F6F9F5;
+  --color-error: #BA1A1A;
 }

@@ -2,7 +2,7 @@ import { LayoutGrid, RotateCcwClock, RefreshCwOff } from "lucide-react";
 
 export default function Sidebar() {
   return (
-    <aside className="border-r p-4">
+    <aside className="p-4 shadow-2xl">
       <div className="mb-6">
         <h1 className="text-xl font-bold uppercase">Savebloom</h1>
         <p className="text-xs font-medium uppercase">365 day challenge</p>
