@@ -1,26 +1,26 @@
 import { Target, Check, TrendingUp } from "lucide-react";
-const stats = [
-  {
-    Icon: Target,
-    title: "Challenge target",
-    value: "৳ 66,795",
-    note: "Total possible savings",
-  },
-  {
-    Icon: Check,
-    title: "Days completed",
-    value: "12 / 365",
-    note: "353 days to go",
-  },
-  {
-    Icon: TrendingUp,
-    title: "Average per day",
-    value: "৳ 6.50",
-    note: "Across completed days",
-  },
-];
-export default function SavingOverview({totalTK}) {
-  console.log(totalTK)
+export default function SavingOverview({ totalTK, saveDays, avgTK }) {
+  const progressBar = (saveDays.length / 365) * 100;
+  const stats = [
+    {
+      Icon: Target,
+      title: "Challenge target",
+      value: "৳ 66,795",
+      note: "Total possible savings",
+    },
+    {
+      Icon: Check,
+      title: "Days completed",
+      value: `${saveDays.length} / 365`,
+      note: "353 days to go",
+    },
+    {
+      Icon: TrendingUp,
+      title: "Average per day",
+      value: `৳ ${avgTK.toFixed(2)}`,
+      note: "Across completed days",
+    },
+  ];
   return (
     <>
       <div className="flex justify-between items-center">
@@ -39,27 +39,29 @@ export default function SavingOverview({totalTK}) {
         <div className="flex-1">
           <p className="text-xs font-bold uppercase">Total saved so far</p>
           <p className="mt-3 text-4xl font-bold">৳ {totalTK}</p>
-          <p className="mt-3 text-xs">You've completed 12 out of 365 days</p>
+          <p className="mt-3 text-xs">
+            You've completed {saveDays.length} out of 365 days
+          </p>
 
           <div className="mt-4 flex items-center gap-3">
-            <div className="h-1.5 flex-1 rounded-full bg-white/20">
+            <div className="h-1.5 flex-1 rounded-full bg-white/20 overflow-hidden">
               <div
-                className="h-full rounded-full bg-primary-light"
-                style={{ width: "3.3%" }}
+                className="h-full rounded-full bg-surface transition-all duration-300"
+                style={{ width: `${progressBar}%` }}
               />
             </div>
-            <span className="text-xs">3.3%</span>
+            <span className="text-xs">{progressBar.toFixed(2)}%</span>
           </div>
         </div>
 
         <div className="flex flex-col items-center">
           <div className="circle size-28 bg-hero-badge/85">
             <div className="text-center">
-              <p className="text-2xl font-bold">12</p>
+              <p className="text-2xl font-bold">{saveDays.length}</p>
               <p className="text-xs font-bold uppercase">Days</p>
             </div>
           </div>
-          <p className="mt-2 text-xs">Keep your streak growing</p>
+          <p className="mt-2 text-xs">Keep growing</p>
         </div>
       </div>
 

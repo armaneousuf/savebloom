@@ -10,9 +10,10 @@ export default function Dashboard() {
   };
 
   const totalTK = saveDays.reduce((acc, curr) => acc + curr, 0);
+  const avgTK = saveDays.length ? totalTK / saveDays.length : 0 ; 
   return (
     <div>
-      <SavingOverview totalTK={totalTK} />
+      <SavingOverview totalTK={totalTK} saveDays={saveDays} avgTK={avgTK} />
       <DayGrid handleDays={handleDays} saveDays={saveDays} />
     </div>
   );

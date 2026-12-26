@@ -16,7 +16,7 @@ export default function DayGrid({ handleDays, saveDays }) {
             <span>Saved</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="size-2.5 rounded-full bg-black/10" />
+            <span className="size-2.5 rounded-full bg-black/5" />
             <span>Available</span>
           </div>
           <div className="flex items-center gap-1.5">
@@ -38,7 +38,7 @@ export default function DayGrid({ handleDays, saveDays }) {
               disabled={saveDays.includes(box)}
               onClick={() => handleDays(box)}
               key={box}
-              className="cursor-pointer bg-primary/20 rounded p-2 disabled:bg-primary disabled:text-white disabled:cursor-not-allowed"
+              className="cursor-pointer bg-black/5 rounded p-2 disabled:bg-primary disabled:text-white disabled:cursor-not-allowed"
             >
               {box}
             </button>
