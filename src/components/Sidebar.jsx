@@ -1,4 +1,9 @@
-import { LayoutGrid, RotateCcwClock, RefreshCwOff, HandCoins } from "lucide-react";
+import {
+  LayoutGrid,
+  RotateCcwClock,
+  RefreshCwOff,
+  HandCoins,
+} from "lucide-react";
 
 export default function Sidebar({ tab, setTab }) {
   return (
@@ -16,7 +21,7 @@ export default function Sidebar({ tab, setTab }) {
         <button
           type="button"
           onClick={() => setTab("overview")}
-          className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 cursor-pointer ${tab === "overview" ? "bg-primary/20 text-primary" : ""}`}
+          className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 cursor-pointer hover:bg-primary/20 hover:text-primary transition-all duration-200 ease-in ${tab === "overview" ? "bg-primary/20 text-primary" : ""}`}
         >
           <LayoutGrid size={18} />
           Overview
@@ -24,12 +29,12 @@ export default function Sidebar({ tab, setTab }) {
         <button
           type="button"
           onClick={() => setTab("history")}
-          className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 cursor-pointer ${tab === "history" ? "bg-primary/20 text-primary" : ""}`}
+          className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 cursor-pointer hover:bg-primary/20 hover:text-primary transition-all duration-200 ease-in ${tab === "history" ? "bg-primary/20 text-primary" : ""}`}
         >
           <RotateCcwClock size={18} />
           History
         </button>
-        <button className="flex w-full items-center gap-2 rounded-lg px-3 py-2 cursor-pointer">
+        <button className="flex w-full items-center gap-2 rounded-lg px-3 py-2 cursor-pointer text-error hover:bg-error/20">
           <RefreshCwOff size={18} />
           Reset all
         </button>
