@@ -9,12 +9,16 @@ export default function Dashboard() {
     setSaveDays((prevDays) => [...prevDays, day]);
   };
 
+  const undo = () => {
+    setSaveDays((prev) => prev.slice(0, -1));
+  };
+
   const totalTK = saveDays.reduce((acc, curr) => acc + curr, 0);
-  const avgTK = saveDays.length ? totalTK / saveDays.length : 0 ; 
+  const avgTK = saveDays.length ? totalTK / saveDays.length : 0;
   return (
     <div>
       <SavingOverview totalTK={totalTK} saveDays={saveDays} avgTK={avgTK} />
-      <DayGrid handleDays={handleDays} saveDays={saveDays} />
+      <DayGrid handleDays={handleDays} saveDays={saveDays} undo={undo} />
     </div>
   );
 }
