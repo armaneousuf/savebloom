@@ -1,5 +1,6 @@
 export default function DayGrid({ handleDays, saveDays, undo }) {
   const boxes = Array.from({ length: 365 }, (_, i) => i + 1);
+  const todayDay = boxes.find((box) => !saveDays.includes(box));
   return (
     <div className="mt-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
@@ -45,16 +46,18 @@ export default function DayGrid({ handleDays, saveDays, undo }) {
           </div>
         </div>
         <div className="grid grid-cols-[repeat(auto-fill,minmax(2.5rem,1fr))]  gap-2 mt-5">
-          {boxes.map((box) => (
-            <button
-              disabled={saveDays.includes(box)}
-              onClick={() => handleDays(box)}
-              key={box}
-              className="cursor-pointer bg-black/5 rounded p-2 disabled:bg-primary disabled:text-white disabled:cursor-not-allowed"
-            >
-              {box}
-            </button>
-          ))}
+          {boxes.map((box) => {
+            return (
+              <button
+                disabled={saveDays.includes(box)}
+                onClick={() => handleDays(box)}
+                key={box}
+                className={`cursor-pointer rounded p-2 disabled:bg-primary disabled:text-white disabled:cursor-not-allowed ${box === todayDay ? "bg-today" : "bg-surface"}`}
+              >
+                {box}
+              </button>
+            );
+          })}
         </div>
       </div>
     </div>
