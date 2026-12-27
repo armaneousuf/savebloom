@@ -23,6 +23,7 @@ All progress is saved automatically in the browser using `localStorage`, so ther
 - **Quick undo** — undo the most recent entry or reset the entire challenge (with confirmation).
 - **Responsive layout** — works on desktop and mobile, with a sidebar on larger screens and a bottom nav on smaller ones.
 - **Persistent progress** — data is stored in `localStorage` under the key `savebloom`.
+- **Custom dialog** — add custom dialog for reset all button using useRef() to show the popup/alert.
 
 ## Tech Stack
 
@@ -30,6 +31,7 @@ All progress is saved automatically in the browser using `localStorage`, so ther
 - [Vite 8](https://vite.dev/)
 - [Tailwind CSS 4](https://tailwindcss.com/)
 - [lucide-react](https://lucide.dev/) for icons
+- [sonner](https://sonner.emilkowal.ski/) for alert
 
 ## Getting Started
 
