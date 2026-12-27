@@ -4,18 +4,28 @@ SaveBloom is a simple, browser-based **365-day savings challenge** tracker. Pick
 
 All progress is saved automatically in the browser using `localStorage`, so there is no backend or account required.
 
+**Live demo:** https://savebloom.vercel.app/
+
 ## Preview
 
-| Dashboard | History |
-| --- | --- |
-| ![Dashboard on desktop](design/dashboard.png) | ![History on desktop](design/history.png) |
+### Desktop
+
+![Dashboard on desktop](design/dashboard.png)
+
+<details>
+<summary>History page</summary>
+
+![History on desktop](design/history.png)
+
+</details>
+
+### Mobile
 
 <p align="center">
-  <img src="design/dashboardRes.png" alt="Dashboard on mobile" width="320" />
+  <img src="design/dashboardRes.png" alt="Dashboard on mobile" width="250" />
   &nbsp;&nbsp;
-  <img src="design/historyRes.png" alt="History on mobile" width="320" />
+  <img src="design/historyRes.png" alt="History on mobile" width="250" />
 </p>
-
 ## Features
 
 - **365-day saving grid** — tap any available day to mark that amount (৳1–৳365) as saved. Completed days are disabled.
