@@ -59,6 +59,11 @@ export default function DayGrid({ handleDays, saveDays, undo }) {
             );
           })}
         </div>
+        <div>
+          <p className="mt-5 text-black/80 text-sm">
+            365 days • 365 small wins
+          </p>
+        </div>
       </div>
     </div>
   );
