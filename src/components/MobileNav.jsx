@@ -3,7 +3,7 @@ import { LayoutGrid, RotateCcwClock, RefreshCwOff } from "lucide-react";
 const base =
   "flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2.5 text-xs font-semibold transition active:scale-95 sm:flex-none sm:px-4 sm:text-sm";
 
-export default function MobileNav({ tab, setTab, handleReset, saveDays }) {
+export default function MobileNav({ tab, setTab, saveDays, onReset }) {
   return (
     <nav className="pointer-events-none fixed inset-x-0 bottom-0 z-50 px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] md:hidden">
       <div className="pointer-events-auto mx-auto flex max-w-md items-center gap-1 rounded-full border border-black/10 bg-white/90 p-1.5 shadow-lg backdrop-blur-md">
@@ -35,7 +35,7 @@ export default function MobileNav({ tab, setTab, handleReset, saveDays }) {
         </button>
         <button
           type="button"
-          onClick={handleReset}
+          onClick={onReset}
           disabled={saveDays.length === 0}
           className={`${base} text-black/70 hover:bg-error/10 hover:text-error disabled:pointer-events-none disabled:opacity-40`}
         >

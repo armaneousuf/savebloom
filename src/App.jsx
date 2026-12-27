@@ -20,11 +20,11 @@ export default function App() {
     setSaveDays((prev) => prev.filter((day) => dayToRemove !== day));
   };
 
-  const handleReset = () => {
-    if (window.confirm("Are you sure to reset all your progress?")) {
-      setSaveDays([]);
-    }
-  };
+  // const handleReset = () => {
+  //   if (window.confirm("Are you sure to reset all your progress?")) {
+  //     setSaveDays([]);
+  //   }
+  // };
 
   const handleDays = (day) => {
     setSaveDays((prevDays) => [...prevDays, day]);
@@ -38,7 +38,7 @@ export default function App() {
       <Layout
         tab={tab}
         setTab={setTab}
-        handleReset={handleReset}
+        setSaveDays={setSaveDays}
         saveDays={saveDays}
       >
         {tab === "overview" ? (
