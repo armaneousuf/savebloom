@@ -1,13 +1,41 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Layout from "./components/Layout";
 import Dashboard from "./pages/Dashboard";
 
+const loadFromLS = () => {
+  const saved = localStorage.getItem("savebloom");
+  return saved ? JSON.parse(saved) : [];
+};
+
 export default function App() {
+  const [saveDays, setSaveDays] = useState(loadFromLS);
   const [tab, setTab] = useState("overview");
+
+  useEffect(() => {
+    localStorage.setItem("savebloom", JSON.stringify(saveDays));
+  }, [saveDays]);
+
+  const handleReset = () => {
+    if (window.confirm("Are you sure to reset all your progress?")) {
+      setSaveDays([]);
+    }
+  };
+
+  const handleDays = (day) => {
+    setSaveDays((prevDays) => [...prevDays, day]);
+  };
+
+  const undo = () => {
+    setSaveDays((prev) => prev.slice(0, -1));
+  };
   return (
     <>
-      <Layout tab={tab} setTab={setTab}>
-        {tab === "overview" ? <Dashboard /> : <p>History tab coming soon</p>}
+      <Layout tab={tab} setTab={setTab} handleReset={handleReset}>
+        {tab === "overview" ? (
+          <Dashboard handleDays={handleDays} undo={undo} saveDays={saveDays} />
+        ) : (
+          <p>History tab coming soon</p>
+        )}
       </Layout>
     </>
   );
