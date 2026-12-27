@@ -4,6 +4,18 @@ SaveBloom is a simple, browser-based **365-day savings challenge** tracker. Pick
 
 All progress is saved automatically in the browser using `localStorage`, so there is no backend or account required.
 
+## Preview
+
+| Dashboard | History |
+| --- | --- |
+| ![Dashboard on desktop](design/dashboard.png) | ![History on desktop](design/history.png) |
+
+<p align="center">
+  <img src="design/dashboardRes.png" alt="Dashboard on mobile" width="320" />
+  &nbsp;&nbsp;
+  <img src="design/historyRes.png" alt="History on mobile" width="320" />
+</p>
+
 ## Features
 
 - **365-day saving grid** — tap any available day to mark that amount (৳1–৳365) as saved. Completed days are disabled.
@@ -65,7 +77,8 @@ savebloom/
 ├── src/
 │   ├── components/
 │   │   ├── DayGrid.jsx           # 365-day selectable grid
-│   │   ├── Layout.jsx            # App shell (sidebar + mobile nav)
+│   │   ├── Layout.jsx            # App shell (sidebar + mobile header + mobile nav)
+│   │   ├── MobileHeader.jsx      # Brand header for small screens
 │   │   ├── MobileNav.jsx         # Bottom navigation for small screens
 │   │   ├── SavingsOverview.jsx   # Total saved, stats, progress bar
 │   │   └── Sidebar.jsx           # Desktop navigation
