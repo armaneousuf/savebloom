@@ -7,32 +7,38 @@ export default function History({ handleRemoveDay, saveDays, setTab }) {
   const displayDays = newestFirst ? [...saveDays].reverse() : saveDays;
   return (
     <div className="m-0 md:m-5">
-      <div className="flex justify-between items-center">
-        <span className="text-sm text-black/85 rotate-2">
+      <div className="flex items-center justify-between">
+        <span className="text-sm text-black/85">
           {getGreeting()}, User
         </span>
-        <p className="circle size-10 bg-hero-badge/30 font-semibold text-primary">
-          Y
-        </p>
+        <div className="hidden md:block">
+          <p className="circle size-10 bg-hero-badge/30 font-semibold text-primary">
+            Y
+          </p>
+        </div>
       </div>
       <div className="py-3">
-        <h2 className="font-bold text-2xl md:text-4xl">Savings history</h2>
-        <p className="text-sm text-black/60 mt-2">
+        <h2 className="text-2xl font-bold sm:text-3xl md:text-4xl">
+          Savings history
+        </h2>
+        <p className="mt-1.5 text-sm text-black/60 sm:mt-2">
           {saveDays.length} days completed • ৳ {totalTk.toLocaleString()} saved
           so far
         </p>
       </div>
-      <div className="p-3 mt-5 rounded bg-white shadow">
-        <div className="flex justify-between items-center gap-2">
-          <div>
-            <p className="uppercase text-black/60 text-sm">Savings history</p>
-            <p className="font-bold md:text-xl">Completed saving days</p>
+      <div className="mt-3 rounded-2xl bg-white p-4 shadow sm:mt-5 sm:p-5">
+        <div className="flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-[11px] uppercase text-black/60 sm:text-sm">
+              Savings history
+            </p>
+            <p className="font-bold sm:text-xl">Completed saving days</p>
           </div>
           <div>
             <button
               onClick={() => setNewestFirst((prev) => !prev)}
               type="button"
-              className="flex shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg bg-primary/10 px-2 py-1 text-xs font-bold text-primary md:rounded-xl md:p-1.5 md:text-sm"
+              className="flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg bg-primary/10 px-3 py-2 text-xs font-bold text-primary transition active:scale-95 sm:rounded-xl sm:px-3.5 sm:text-sm"
             >
               {newestFirst ? (
                 <ArrowUpDown size={14} />
@@ -46,9 +52,9 @@ export default function History({ handleRemoveDay, saveDays, setTab }) {
             </button>
           </div>
         </div>
-        <div className="mt-5 border-t border-black/5">
+        <div className="mt-4 border-t border-black/5 sm:mt-5">
           {displayDays.length === 0 && (
-            <p className="py-10 text-center text-black/50">
+            <p className="py-10 text-center text-sm text-black/50">
               Nothing saved here
             </p>
           )}
@@ -56,16 +62,20 @@ export default function History({ handleRemoveDay, saveDays, setTab }) {
           {displayDays.map((day) => (
             <div
               key={day}
-              className="flex justify-between items-center gap-4 py-3 border-b border-black/5 last:border-0"
+              className="flex items-center gap-2 border-b border-black/5 py-2 last:border-0 sm:gap-4 sm:py-3"
             >
               <div className="circle size-8 bg-primary/10 text-primary">
                 <Check size={16} />
               </div>
-              <p className="flex-1 font-semibold">Day {day}</p>
-              <p className="font-semibold text-primary">৳ {day}</p>
+              <p className="flex-1 text-sm font-semibold sm:text-base">
+                Day {day}
+              </p>
+              <p className="text-sm font-semibold text-primary sm:text-base">
+                ৳ {day}
+              </p>
               <button
                 type="button"
-                className="cursor-pointer text-sm font-bold text-black/60 px-2 py-1 hover:bg-primary/20 transition-all duration-300 rounded"
+                className="cursor-pointer rounded-lg px-2.5 py-2 text-xs font-bold text-black/60 transition-all duration-300 hover:bg-primary/20 active:scale-95 sm:px-3 sm:text-sm"
                 onClick={() => handleRemoveDay(day)}
               >
                 Undo
@@ -78,7 +88,7 @@ export default function History({ handleRemoveDay, saveDays, setTab }) {
         <button
           type="button"
           onClick={() => setTab("overview")}
-          className="py-3 pb-24 md:pb-6 text-sm cursor-pointer text-primary underline hover:text-primary/80"
+          className="inline-flex cursor-pointer items-center py-3 text-sm text-primary underline transition hover:text-primary/80"
         >
           Back to overview
         </button>

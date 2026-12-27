@@ -24,25 +24,27 @@ export default function SavingOverview({ totalTK, saveDays, avgTK }) {
   ];
   return (
     <>
-      <div className="flex justify-between items-center">
-        <span className="text-sm text-black/85 rotate-2">
+      <div className="flex items-center justify-between">
+        <span className="text-sm text-black/85">
           {getGreeting()}, User
         </span>
-        <p className="circle size-10 bg-hero-badge/30 font-semibold text-primary">
-          Y
-        </p>
+        <div className="hidden md:block">
+          <p className="circle size-10 bg-hero-badge/30 font-semibold text-primary">
+            Y
+          </p>
+        </div>
       </div>
-      <div>
-        <p className="text-2xl md:text-3xl font-bold my-2">
-          Your savings journey
-        </p>
+      <div className="mt-1">
+        <p className="my-2 text-2xl font-bold sm:text-3xl">Your savings journey</p>
         <p className="text-sm text-black/85">
           One day at a time. Every taka brings you closer.
         </p>
       </div>
-      <div className="mt-5 grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-4 rounded-2xl bg-primary p-5 text-white sm:gap-x-6 sm:p-6">
-        <div>
-          <p className="text-xs font-bold uppercase">Total saved so far</p>
+      <div className="mt-4 grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-4 rounded-2xl bg-primary p-4 text-white sm:mt-5 sm:gap-x-6 sm:p-6">
+        <div className="min-w-0">
+          <p className="text-[11px] font-bold uppercase sm:text-xs">
+            Total saved so far
+          </p>
           <p className="mt-1 text-3xl font-bold sm:text-4xl">
             ৳ {totalTK.toLocaleString()}
           </p>
@@ -51,8 +53,8 @@ export default function SavingOverview({ totalTK, saveDays, avgTK }) {
         <div className="flex flex-col items-center sm:row-span-2">
           <div className="circle size-16 bg-hero-badge/85 sm:size-28">
             <div className="text-center">
-              <p className="text-xl font-bold sm:text-2xl">{saveDays.length}</p>
-              <p className="text-xs font-bold uppercase">Days</p>
+              <p className="text-lg font-bold sm:text-2xl">{saveDays.length}</p>
+              <p className="text-[10px] font-bold uppercase sm:text-xs">Days</p>
             </div>
           </div>
           <p className="mt-2 hidden text-xs sm:block">Keep growing</p>
@@ -75,16 +77,21 @@ export default function SavingOverview({ totalTK, saveDays, avgTK }) {
         </div>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-3 mt-5">
+      <div className="mt-4 grid gap-3 sm:mt-5 sm:gap-5 lg:grid-cols-3">
         {stats.map(({ Icon, title, value, note }) => (
-          <div key={title} className="rounded-2xl bg-white p-5 shadow-sm">
+          <div
+            key={title}
+            className="rounded-2xl bg-white p-4 shadow-sm sm:p-5"
+          >
             <div className="flex items-center gap-3">
-              <Icon className="size-10 shrink-0 rounded-full bg-primary/20 p-2 text-primary" />
-              <p className="text-sm font-semibold uppercase text-black/70">
+              <Icon className="size-9 shrink-0 rounded-full bg-primary/20 p-2 text-primary sm:size-10" />
+              <p className="text-xs font-semibold uppercase text-black/70 sm:text-sm">
                 {title}
               </p>
             </div>
-            <p className="mt-3 text-2xl font-bold">{value}</p>
+            <p className="mt-2.5 text-xl font-bold sm:mt-3 sm:text-2xl">
+              {value}
+            </p>
             <p className="mt-1 text-xs text-black/60">{note}</p>
           </div>
         ))}
