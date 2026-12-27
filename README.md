@@ -41,7 +41,7 @@ All progress is saved automatically in the browser using `localStorage`, so ther
 ### Installation
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/armaneousuf/savebloom.git
 cd savebloom
 npm install
 ```
