@@ -4,6 +4,20 @@ import Dashboard from "./pages/Dashboard";
 import History from "./pages/History";
 import { Toaster, toast } from "sonner";
 
+const now = new Date();
+const days = [
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+];
+
+const weekdays = days[now.getDay()];
+const time = now.toTimeString().slice(0, 8);
+
 const loadFromLS = () => {
   const saved = localStorage.getItem("savebloom");
   return saved ? JSON.parse(saved) : [];
@@ -30,6 +44,7 @@ export default function App() {
         onClick: () =>
           setSaveDays((prevDays) => prevDays.filter((d) => d !== day)),
       },
+      description: `Created on ${weekdays}, at ${time}`,
     });
   };
 
