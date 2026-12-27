@@ -5,7 +5,7 @@ import {
   HandCoins,
 } from "lucide-react";
 
-export default function Sidebar({ tab, setTab }) {
+export default function Sidebar({ tab, setTab, handleReset, saveDays }) {
   return (
     <aside className="p-4 shadow-2xl">
       <div className="flex items-center gap-2 mb-6">
@@ -34,7 +34,7 @@ export default function Sidebar({ tab, setTab }) {
           <RotateCcwClock size={18} />
           History
         </button>
-        <button className="flex w-full items-center gap-2 rounded-lg px-3 py-2 cursor-pointer text-error hover:bg-error/20">
+        <button disabled={saveDays.length === 0} onClick={handleReset} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 cursor-pointer text-error hover:bg-error/20 disabled:cursor-not-allowed disabled:bg-gray-400 disabled:text-white">
           <RefreshCwOff size={18} />
           Reset all
         </button>

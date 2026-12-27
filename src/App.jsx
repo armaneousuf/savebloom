@@ -30,7 +30,12 @@ export default function App() {
   };
   return (
     <>
-      <Layout tab={tab} setTab={setTab} handleReset={handleReset}>
+      <Layout
+        tab={tab}
+        setTab={setTab}
+        handleReset={handleReset}
+        saveDays={saveDays}
+      >
         {tab === "overview" ? (
           <Dashboard handleDays={handleDays} undo={undo} saveDays={saveDays} />
         ) : (
