@@ -6,7 +6,7 @@ export default function History({ handleRemoveDay, saveDays, setTab }) {
   const totalTk = saveDays.reduce((acc, curr) => acc + curr, 0);
   const displayDays = newestFirst ? [...saveDays].reverse() : saveDays;
   return (
-    <div className="m-5">
+    <div className="m-0 md:m-5">
       <div className="flex justify-between items-center">
         <span className="text-sm text-black/85 rotate-2">
           {getGreeting()}, User
@@ -16,30 +16,33 @@ export default function History({ handleRemoveDay, saveDays, setTab }) {
         </p>
       </div>
       <div className="py-3">
-        <h2 className="font-bold text-4xl">Savings history</h2>
+        <h2 className="font-bold text-2xl md:text-4xl">Savings history</h2>
         <p className="text-sm text-black/60 mt-2">
           {saveDays.length} days completed • ৳ {totalTk.toLocaleString()} saved
           so far
         </p>
       </div>
       <div className="p-3 mt-5 rounded bg-white shadow">
-        <div className="flex justify-between items-center">
+        <div className="flex justify-between items-center gap-2">
           <div>
             <p className="uppercase text-black/60 text-sm">Savings history</p>
-            <p className="font-bold text-xl">Completed saving days</p>
+            <p className="font-bold md:text-xl">Completed saving days</p>
           </div>
           <div>
             <button
               onClick={() => setNewestFirst((prev) => !prev)}
               type="button"
-              className="flex items-center gap-1 p-1.5 rounded-xl cursor-pointer text-sm font-bold bg-primary/10 text-primary"
+              className="flex shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg bg-primary/10 px-2 py-1 text-xs font-bold text-primary md:rounded-xl md:p-1.5 md:text-sm"
             >
               {newestFirst ? (
                 <ArrowUpDown size={14} />
               ) : (
                 <ArrowDownUp size={14} />
               )}
-              {newestFirst ? "Newest First" : "Oldest First"}
+              <span>
+                {newestFirst ? "Newest" : "Oldest"}
+                <span className="hidden md:inline"> first</span>
+              </span>
             </button>
           </div>
         </div>
@@ -53,7 +56,7 @@ export default function History({ handleRemoveDay, saveDays, setTab }) {
           {displayDays.map((day) => (
             <div
               key={day}
-              className="flex justify-between items-center gap-4 mt-5 border-b border-black/5 last:border-0"
+              className="flex justify-between items-center gap-4 py-3 border-b border-black/5 last:border-0"
             >
               <div className="circle size-8 bg-primary/10 text-primary">
                 <Check size={16} />
@@ -62,7 +65,7 @@ export default function History({ handleRemoveDay, saveDays, setTab }) {
               <p className="font-semibold text-primary">৳ {day}</p>
               <button
                 type="button"
-                className="cursor-pointer text-sm font-bold text-black/60"
+                className="cursor-pointer text-sm font-bold text-black/60 px-2 py-1 hover:bg-primary/20 transition-all duration-300 rounded"
                 onClick={() => handleRemoveDay(day)}
               >
                 Undo
@@ -75,7 +78,7 @@ export default function History({ handleRemoveDay, saveDays, setTab }) {
         <button
           type="button"
           onClick={() => setTab("overview")}
-          className="py-3 text-sm cursor-pointer text-primary underline hover:text-primary/80"
+          className="py-3 pb-24 md:pb-6 text-sm cursor-pointer text-primary underline hover:text-primary/80"
         >
           Back to overview
         </button>
