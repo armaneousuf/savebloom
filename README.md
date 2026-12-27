@@ -14,6 +14,7 @@ All progress is saved automatically in the browser using `localStorage`, so ther
   <img src="design/dashboardRes.png" alt="Dashboard on mobile" width="2%" />
   <img src="design/historyRes.png" alt="History on mobile" width="10%" />
 </p>
+
 ## Features
 
 - **365-day saving grid** — tap any available day to mark that amount (৳1–৳365) as saved. Completed days are disabled.
