@@ -1,9 +1,18 @@
 import SavingOverview from "../components/SavingsOverview";
 import DayGrid from "../components/DayGrid";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+
+const loadFromLS = () => {
+  const saved = localStorage.getItem("savebloom");
+  return saved ? JSON.parse(saved) : [];
+};
 
 export default function Dashboard() {
-  const [saveDays, setSaveDays] = useState([]);
+  const [saveDays, setSaveDays] = useState(loadFromLS);
+
+  useEffect(() => {
+    localStorage.setItem("savebloom", JSON.stringify(saveDays));
+  }, [saveDays]);
 
   const handleDays = (day) => {
     setSaveDays((prevDays) => [...prevDays, day]);
