@@ -34,7 +34,9 @@ export default function DayGrid({ handleDays, saveDays, undo }) {
             <p className="text-[11px] font-bold uppercase text-black/40 sm:text-xs">
               your 365 days
             </p>
-            <p className="text-sm font-bold">Select any day — save that amount</p>
+            <p className="text-sm font-bold">
+              Select any day — save that amount
+            </p>
           </div>
           <button
             type="button"
@@ -53,7 +55,7 @@ export default function DayGrid({ handleDays, saveDays, undo }) {
                 disabled={saveDays.includes(box)}
                 onClick={() => handleDays(box)}
                 key={box}
-                className={`aspect-square cursor-pointer rounded-lg p-0 text-sm font-medium transition-all duration-150 active:scale-90 disabled:cursor-not-allowed disabled:bg-primary disabled:font-semibold disabled:text-white disabled:active:scale-100 ${box === todayDay ? "bg-today" : "bg-surface hover:bg-primary/10"}`}
+                className={`aspect-square cursor-pointer rounded-lg p-0 text-sm font-medium transition-all duration-300 active:scale-90 disabled:cursor-not-allowed disabled:bg-primary disabled:font-semibold disabled:text-white disabled:active:scale-100 ${box === todayDay ? "bg-today" : "bg-surface hover:bg-primary/10"}`}
               >
                 {box}
               </button>

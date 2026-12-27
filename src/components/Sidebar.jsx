@@ -23,7 +23,7 @@ export default function Sidebar({ tab, setTab, saveDays, onReset }) {
           <button
             type="button"
             onClick={() => setTab("overview")}
-            className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 cursor-pointer hover:bg-primary/20 hover:text-primary transition-all duration-200 ease-in ${tab === "overview" ? "bg-primary/20 text-primary" : ""}`}
+            className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 cursor-pointer hover:bg-primary/20 hover:text-primary transition-all duration-300 ease-in ${tab === "overview" ? "bg-primary/20 text-primary" : ""}`}
           >
             <LayoutGrid size={18} />
             Overview
@@ -31,7 +31,7 @@ export default function Sidebar({ tab, setTab, saveDays, onReset }) {
           <button
             type="button"
             onClick={() => setTab("history")}
-            className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 cursor-pointer hover:bg-primary/20 hover:text-primary transition-all duration-200 ease-in ${tab === "history" ? "bg-primary/20 text-primary" : ""}`}
+            className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 cursor-pointer hover:bg-primary/20 hover:text-primary transition-all duration-300 ease-in ${tab === "history" ? "bg-primary/20 text-primary" : ""}`}
           >
             <RotateCcwClock size={18} />
             History
@@ -39,7 +39,7 @@ export default function Sidebar({ tab, setTab, saveDays, onReset }) {
           <button
             disabled={saveDays.length === 0}
             onClick={onReset}
-            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 cursor-pointer text-error hover:bg-error/20 disabled:cursor-not-allowed disabled:bg-gray-400 disabled:text-white"
+            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 cursor-pointer text-error hover:bg-error/20 disabled:cursor-not-allowed disabled:bg-gray-400 disabled:text-white transition-all duration-300"
           >
             <RefreshCwOff size={18} />
             Reset all
