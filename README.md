@@ -8,23 +8,11 @@ All progress is saved automatically in the browser using `localStorage`, so ther
 
 ## Preview
 
-### Desktop
-
-![Dashboard on desktop](design/dashboard.png)
-
-<details>
-<summary>History page</summary>
-
-![History on desktop](design/history.png)
-
-</details>
-
-### Mobile
-
 <p align="center">
-  <img src="design/dashboardRes.png" alt="Dashboard on mobile" width="250" />
-  &nbsp;&nbsp;
-  <img src="design/historyRes.png" alt="History on mobile" width="250" />
+  <img src="design/dashboard.png" alt="Dashboard on desktop" width="38%" />
+  <img src="design/history.png" alt="History on desktop" width="38%" />
+  <img src="design/dashboardRes.png" alt="Dashboard on mobile" width="10%" />
+  <img src="design/historyRes.png" alt="History on mobile" width="10%" />
 </p>
 ## Features
 
