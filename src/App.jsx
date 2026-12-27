@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import Layout from "./components/Layout";
 import Dashboard from "./pages/Dashboard";
 import History from "./pages/History";
+import { Toaster, toast } from "sonner";
 
 const loadFromLS = () => {
   const saved = localStorage.getItem("savebloom");
@@ -20,14 +21,16 @@ export default function App() {
     setSaveDays((prev) => prev.filter((day) => dayToRemove !== day));
   };
 
-  // const handleReset = () => {
-  //   if (window.confirm("Are you sure to reset all your progress?")) {
-  //     setSaveDays([]);
-  //   }
-  // };
-
   const handleDays = (day) => {
     setSaveDays((prevDays) => [...prevDays, day]);
+
+    toast.success(`Day: ${day} saved: ৳ ${day}`, {
+      action: {
+        label: "Undo",
+        onClick: () =>
+          setSaveDays((prevDays) => prevDays.filter((d) => d !== day)),
+      },
+    });
   };
 
   const undo = () => {
@@ -52,6 +55,7 @@ export default function App() {
           />
         )}
       </Layout>
+      <Toaster position="top-center" richColors />
     </>
   );
 }
