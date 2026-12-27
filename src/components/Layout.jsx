@@ -1,3 +1,4 @@
+import MobileNav from "./MobileNav";
 import Sidebar from "./Sidebar";
 
 export default function Layout({
@@ -15,7 +16,13 @@ export default function Layout({
         handleReset={handleReset}
         saveDays={saveDays}
       />
-      <main className="p-4 md:p-6 bg-surface/20">{children}</main>
+      <main className="p-4 md:p-6 pb-24 md:pb-6 bg-surface/20">{children}</main>
+      <MobileNav
+        tab={tab}
+        setTab={setTab}
+        handleReset={handleReset}
+        saveDays={saveDays}
+      />
     </div>
   );
 }

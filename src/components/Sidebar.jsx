@@ -8,7 +8,7 @@ import { footerYear } from "../utils/footerYear";
 
 export default function Sidebar({ tab, setTab, handleReset, saveDays }) {
   return (
-    <aside className="flex flex-col p-4 shadow-2xl">
+    <aside className="hidden md:flex flex-col p-4 shadow-2xl">
       <div>
         <div className="flex items-center gap-2 mb-6">
           <HandCoins />
