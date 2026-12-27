@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import Layout from "./components/Layout";
 import Dashboard from "./pages/Dashboard";
+import History from "./components/History";
 
 const loadFromLS = () => {
   const saved = localStorage.getItem("savebloom");
@@ -39,7 +40,7 @@ export default function App() {
         {tab === "overview" ? (
           <Dashboard handleDays={handleDays} undo={undo} saveDays={saveDays} />
         ) : (
-          <p>History tab coming soon</p>
+          <History />
         )}
       </Layout>
     </>
